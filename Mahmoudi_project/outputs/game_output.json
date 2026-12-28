@@ -1,0 +1,1039 @@
+{
+  "meta": {
+    "software_version": "1.0.0",
+    "config": {
+      "data_dir": "../data",
+      "metadata_csv": "oasis_cross-sectional.csv",
+      "out_dir": "../outputs",
+      "session": "MR1",
+      "retest_session": "MR2",
+      "age_min": 60.0,
+      "require_cdr": true,
+      "atlas": "aparc",
+      "features": [
+        "SurfArea",
+        "GrayVol",
+        "ThickAvg",
+        "ThickStd",
+        "MeanCurv",
+        "GausCurv",
+        "FoldInd",
+        "CurvInd"
+      ],
+      "exclude_patterns": [
+        "^unknown$",
+        "^corpuscallosum$",
+        "medial_wall",
+        "lat_fissure"
+      ],
+      "threshold_mode": "positive",
+      "adjust_covariates": false,
+      "adjust_vars": [
+        "Age",
+        "SexM",
+        "eTIV"
+      ],
+      "graph_density": 0.1,
+      "density_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3
+      ],
+      "cost": 0.4,
+      "focal_pair": [
+        "lh_entorhinal",
+        "rh_entorhinal"
+      ],
+      "n_samples": 200,
+      "ilp_time_limit": 60.0,
+      "robustness_densities": [
+        0.05,
+        0.1
+      ],
+      "n_rewire": 10,
+      "robustness_taus": [
+        0.5,
+        0.6,
+        0.7
+      ],
+      "incapable_z0": [
+        1.5,
+        2.0
+      ],
+      "incapable_cost": 1.5,
+      "run_extensions": true,
+      "rewire_densities": [
+        0.05,
+        0.1
+      ],
+      "weighted_costs": [
+        0.3,
+        0.4,
+        0.5
+      ],
+      "incapable_z": [
+        1.5,
+        2.0
+      ],
+      "sens_densities": [
+        0.05,
+        0.1
+      ],
+      "n_boot": 2000,
+      "n_perm": 10000,
+      "cv_repeats": 20,
+      "seed": 20240601,
+      "primary_index": "gamma_norm"
+    },
+    "n_subjects": 189,
+    "provenance": {
+      "python": "3.12.10",
+      "packages": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "pandas": "3.1.1",
+        "networkx": "3.7",
+        "scikit-learn": "1.10.0",
+        "matplotlib": "3.11.2"
+      },
+      "seed": 20240601,
+      "data_fingerprint_sha1": "46e8b12a8d9a644b4c2cab5b252ac44796d5e023",
+      "command": "run_all.py --data-dir ../data"
+    },
+    "groups": {
+      "CDR=0": 96,
+      "CDR>0": 93
+    },
+    "n_regions": 66,
+    "milp_status": "every MILP was solved to proven optimality (mip gap 0); otherwise the run aborts",
+    "runtime_seconds": 491.9,
+    "consistency_check": "passed"
+  },
+  "game_definition": {
+    "classification": "finite, simultaneous-move, n-player, non-zero-sum game (normal form); a sequential (extensive-form) variant of small subgames is analysed by backward induction",
+    "players": "every brain region = node of the morphometric-similarity graph (66 for the DK atlas); a player's 'opponents' are its graph neighbours",
+    "strategies": {
+      "1": "Invest: actively maintain the region's structural integrity (pays cost c)",
+      "0": "Free-ride: rely on similar neighbour regions"
+    },
+    "outcome": {
+      "definition": "WHAT happens: the profile s in {0,1}^n induces the investor set S={i: s_i=1}, the coverage state cov_i = 1[i in S or some neighbour of i is in S] (is the function of region i maintained?), the number of investors |S| and the number of uncovered regions.",
+      "examples_pair_game": {
+        "Invest/Invest": "both pay, function provided twice (redundant)",
+        "Invest/Free-ride": "one pays, both covered (efficient)",
+        "Free-ride/Free-ride": "nobody pays, both uncovered (function lost)"
+      }
+    },
+    "utility": {
+      "formula": "u_i(s) = cov_i(s) - c * s_i = 1[s_i=1 or exists j in N(i): s_j=1] - c*s_i,  0 < c < 1",
+      "reading": "HOW MUCH each player values an outcome: benefit 1 if its function is covered, minus the maintenance cost c if it paid itself.  Utility is a function of the outcome and of the player's own action.",
+      "cost_c": 0.4,
+      "normalisation": "benefit of coverage is normalised to 1; only the order 0 < 1-c < 1 matters for pure equilibria, c changes payoffs and the mixed equilibrium (p* = 1-c)"
+    },
+    "justification": {
+      "economic": "A best-shot public good (Hirshleifer 1983; Bramoulle & Kranton 2007; Galeotti et al. 2010): the good is provided if at least one agent in the neighbourhood pays for it; the others benefit for free. Contributions are strategic SUBSTITUTES (the opposite of the coordination game in the instructor's example, where actions are complements).",
+      "scientific": [
+        "A1 (hypothesis): regions with similar morphometric profiles are partly interchangeable, i.e. a form of functional redundancy / degeneracy (Tononi, Sporns & Edelman 1999). Plausibility: Seidlitz et al. (2018) report that morphometric similarity relates to cytoarchitectonic similarity, gene co-expression and connectivity - correlational evidence, not proof of functional interchangeability.",
+        "A2: keeping a region structurally intact is costly (metabolic / trophic maintenance); c is that cost relative to the benefit of a maintained function.",
+        "A3: the model is an as-if abstraction of network structure; regions do not decide anything. Equilibria describe patterns of mutual dependence/redundancy, not intentions."
+      ],
+      "why_topology_only": "After proportional thresholding an edge means 'similar enough to substitute'. Using the weight as well would add an arbitrary scale for substitutability; the density sweep (5-30 %) already tests how the result depends on how strong a similarity must be to count (stronger cut-off = lower density).",
+      "why_pair_matrix_is_not_the_whole_model": "payoff_matrix.csv is the induced subgame of two adjacent regions (others removed); the full game has one player per region and is solved exactly (MILP) in the equilibrium indices",
+      "what_is_not_claimed": [
+        "no claim that regions act strategically",
+        "no claim that the indices are diagnostic",
+        "no causal claim about Alzheimer's disease"
+      ]
+    },
+    "theory": {
+      "nash_equilibria": "pure Nash equilibria = maximal independent sets (independent dominating sets), proved for 0<c_i<1 and verified by brute force in tests",
+      "social_optimum": "minimum dominating set gamma(G)",
+      "best_nash": "i(G) = smallest independent dominating set",
+      "worst_nash": "alpha(G) = independence number",
+      "price_of_anarchy": "alpha/gamma",
+      "price_of_stability": "i/gamma",
+      "mixed_equilibrium_of_pair_game": "each player invests with probability 1-c",
+      "sequential_variant": "backward induction (SPE) selects among the Nash equilibria by move order",
+      "expected_utility_extension": "with power utility U(x)=x^rho the mixed equilibrium is p*=(1-c)^rho"
+    }
+  },
+  "pair_game": {
+    "regions": [
+      "lh_entorhinal",
+      "rh_entorhinal"
+    ],
+    "edge_weight_r": 0.8553247185615893,
+    "config_pair_replaced_by_strongest_edge": false,
+    "strategy_order": [
+      "Invest",
+      "Free-ride"
+    ],
+    "payoff_row": [
+      [
+        0.6,
+        0.6
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "payoff_col": [
+      [
+        0.6,
+        1.0
+      ],
+      [
+        0.6,
+        0.0
+      ]
+    ],
+    "outcomes": {
+      "Invest/Invest": "both regions pay: redundant provision (good provided twice)",
+      "Invest/Free-ride": "row region pays, column region free-rides: efficient provision",
+      "Free-ride/Invest": "column region pays, row region free-rides: efficient provision",
+      "Free-ride/Free-ride": "nobody pays: the good is not provided (both uncovered)"
+    },
+    "pure_nash": [
+      [
+        "Invest",
+        "Free-ride"
+      ],
+      [
+        "Free-ride",
+        "Invest"
+      ]
+    ],
+    "mixed_nash": {
+      "p_row_strategy0": 0.6,
+      "q_col_strategy0": 0.6,
+      "row_payoff": 0.6,
+      "col_payoff": 0.6
+    },
+    "note": "payoffs do not depend on the edge weight: the game uses the topology only (see game_definition)"
+  },
+  "triple_game": {
+    "regions": [
+      "lh_lateraloccipital",
+      "lh_superiorparietal",
+      "lh_postcentral"
+    ],
+    "payoff_table_file": "payoff_matrix_3players.csv",
+    "graph": "induced path/triple of the consensus graph (other regions removed)",
+    "n_pure_nash": 2,
+    "pure_nash_investors": [
+      [
+        "lh_superiorparietal"
+      ],
+      [
+        "lh_lateraloccipital",
+        "lh_postcentral"
+      ]
+    ],
+    "sequential_game": {
+      "orders_analysed": 6,
+      "table_file": "sequential_spe.csv (written to outputs/extra/ by phase2.py; also in the EXTRA package)",
+      "n_investors_by_order": {
+        "1": 2,
+        "2": 4
+      },
+      "all_spe_outcomes_are_simultaneous_nash": true,
+      "example_order": {
+        "order": [
+          "lh_lateraloccipital",
+          "lh_superiorparietal",
+          "lh_postcentral"
+        ],
+        "spe_investors": [
+          "lh_lateraloccipital",
+          "lh_postcentral"
+        ],
+        "payoffs": [
+          0.6,
+          1.0,
+          0.6
+        ]
+      },
+      "most_efficient_outcome_n_investors": 1,
+      "orders_reaching_most_efficient_outcome": [
+        "lh_lateraloccipital -> lh_postcentral -> lh_superiorparietal",
+        "lh_postcentral -> lh_lateraloccipital -> lh_superiorparietal"
+      ],
+      "reading": "a region that moves early can free-ride when a later neighbour is certain to invest; the move order therefore selects which Nash equilibrium is played (equilibrium selection by commitment)"
+    }
+  },
+  "risk_attitude_extension": {
+    "model": "both regions maximise expected U(payoff), U(x)=x^rho (rho<1 risk-averse, concave; rho>1 risk-seeking)",
+    "closed_form": "p* = (1-c)^rho (verified against the generic 2x2 solver for every grid point)",
+    "examples_at_config_cost": {
+      "rho=0.5": {
+        "cost": 0.4,
+        "rho": 0.5,
+        "p_invest_closed_form": 0.7745966692414834,
+        "p_invest_solver": 0.7745966692414834,
+        "expected_utility": 0.7745966692414834,
+        "pure": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "rho=1.0": {
+        "cost": 0.4,
+        "rho": 1.0,
+        "p_invest_closed_form": 0.6,
+        "p_invest_solver": 0.6,
+        "expected_utility": 0.6,
+        "pure": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "rho=2.0": {
+        "cost": 0.4,
+        "rho": 2.0,
+        "p_invest_closed_form": 0.36,
+        "p_invest_solver": 0.36,
+        "expected_utility": 0.36000000000000004,
+        "pure": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "consensus_graph_equilibria": {
+    "n_nodes": 66,
+    "n_edges": 214,
+    "gamma": 23,
+    "ind_dom": 23,
+    "alpha": 27,
+    "gamma_norm": 0.3484848484848485,
+    "ind_dom_norm": 0.3484848484848485,
+    "alpha_norm": 0.4090909090909091,
+    "poa": 1.173913043478261,
+    "pos": 1.0,
+    "n_isolated": 10,
+    "n_pure_nash_at_least": 200000,
+    "n_pure_nash_is_exact": false,
+    "lp_relaxation_primal": 23.0,
+    "lp_relaxation_dual": 23.0,
+    "best_nash_investors": [
+      "lh_bankssts",
+      "lh_caudalanteriorcingulate",
+      "lh_caudalmiddlefrontal",
+      "lh_inferiortemporal",
+      "lh_lateraloccipital",
+      "lh_lateralorbitofrontal",
+      "lh_middletemporal",
+      "lh_parahippocampal",
+      "lh_paracentral",
+      "lh_parsopercularis",
+      "lh_parstriangularis",
+      "lh_pericalcarine",
+      "lh_rostralanteriorcingulate",
+      "lh_superiortemporal",
+      "lh_supramarginal",
+      "lh_transversetemporal",
+      "rh_fusiform",
+      "rh_inferiortemporal",
+      "rh_lateralorbitofrontal",
+      "rh_medialorbitofrontal",
+      "rh_middletemporal",
+      "rh_parstriangularis",
+      "rh_transversetemporal"
+    ],
+    "worst_nash_investors": [
+      "lh_bankssts",
+      "lh_caudalanteriorcingulate",
+      "lh_caudalmiddlefrontal",
+      "lh_cuneus",
+      "lh_fusiform",
+      "lh_inferiortemporal",
+      "lh_lateralorbitofrontal",
+      "lh_lingual",
+      "lh_medialorbitofrontal",
+      "lh_middletemporal",
+      "lh_parahippocampal",
+      "lh_paracentral",
+      "lh_parsopercularis",
+      "lh_parstriangularis",
+      "lh_rostralmiddlefrontal",
+      "lh_transversetemporal",
+      "rh_entorhinal",
+      "rh_inferiortemporal",
+      "rh_isthmuscingulate",
+      "rh_lateralorbitofrontal",
+      "rh_middletemporal",
+      "rh_parstriangularis",
+      "rh_precuneus",
+      "rh_superiortemporal",
+      "rh_supramarginal",
+      "rh_frontalpole",
+      "rh_transversetemporal"
+    ],
+    "min_dominating_set": [
+      "lh_inferiortemporal",
+      "lh_lateralorbitofrontal",
+      "lh_middletemporal",
+      "lh_parstriangularis",
+      "lh_rostralanteriorcingulate",
+      "lh_superiorfrontal",
+      "lh_supramarginal",
+      "lh_transversetemporal",
+      "rh_bankssts",
+      "rh_caudalmiddlefrontal",
+      "rh_fusiform",
+      "rh_inferiorparietal",
+      "rh_inferiortemporal",
+      "rh_lateralorbitofrontal",
+      "rh_medialorbitofrontal",
+      "rh_middletemporal",
+      "rh_parahippocampal",
+      "rh_paracentral",
+      "rh_parsopercularis",
+      "rh_parstriangularis",
+      "rh_pericalcarine",
+      "rh_temporalpole",
+      "rh_transversetemporal"
+    ]
+  },
+  "clinical_analysis": {
+    "primary_index": "gamma_norm",
+    "primary_hypothesis": "regions are less substitutable in CDR>0 -> larger minimum dominating set (gamma/n)",
+    "status": "exploratory (an earlier exploratory run on the same data informed the design)",
+    "indices": {
+      "gamma_norm": {
+        "label": "minimum dominating set γ/n",
+        "mean_CDR0": 0.1632733585858586,
+        "mean_CDRpos": 0.16968067774519385,
+        "auc_unadjusted_CDRpos_higher": 0.6279681899641577,
+        "auc_ci95": [
+          0.5451304883512544,
+          0.7047505040322578
+        ],
+        "mannwhitney_p": 0.002365477974850634,
+        "partial_spearman_CDR_adj_age_sex": {
+          "r": 0.22712438232370377,
+          "p": 0.001771953170630144,
+          "n": 189,
+          "p_perm": 0.0013998600139986002
+        },
+        "partial_spearman_MMSE_adj_age_sex": {
+          "r": -0.17505588761844748,
+          "p": 0.01655990438251182,
+          "n": 189,
+          "p_perm": 0.017198280171982803
+        },
+        "spearman_with_age": {
+          "r": 0.13760061344210103,
+          "p": 0.059007489104061374,
+          "n": 189
+        },
+        "incremental_over_age_sex_nWBV": {
+          "LR_chi2": 1.557643636263549,
+          "LR_p": 0.2120105710083419,
+          "coef_std": 0.21735678683834644,
+          "cv_auc_base": 0.7427371498922746,
+          "cv_auc_full": 0.741951677439212,
+          "cv_auc_gain": -0.0007854724530625967,
+          "cv_auc_sd_base": 0.010534084419288771,
+          "cv_auc_sd_full": 0.00903979154090929
+        },
+        "partial_spearman_CDR_q_BH": 0.0029532552843835737,
+        "partial_spearman_MMSE_q_BH": 0.04139976095627955
+      },
+      "ind_dom_norm": {
+        "label": "best Nash i/n",
+        "mean_CDR0": 0.16395728114478117,
+        "mean_CDRpos": 0.17014228304550885,
+        "auc_unadjusted_CDRpos_higher": 0.6247759856630825,
+        "auc_ci95": [
+          0.5426061267921147,
+          0.7069962477598566
+        ],
+        "mannwhitney_p": 0.003035453562486355,
+        "partial_spearman_CDR_adj_age_sex": {
+          "r": 0.22039194238989404,
+          "p": 0.002437742274665378,
+          "n": 189,
+          "p_perm": 0.0014998500149985001
+        },
+        "partial_spearman_MMSE_adj_age_sex": {
+          "r": -0.16265355770617723,
+          "p": 0.02613683462260868,
+          "n": 189,
+          "p_perm": 0.027597240275972403
+        },
+        "spearman_with_age": {
+          "r": 0.13908619394393407,
+          "p": 0.05629797942722179,
+          "n": 189
+        },
+        "incremental_over_age_sex_nWBV": {
+          "LR_chi2": 1.2445455271231083,
+          "LR_p": 0.264596814856647,
+          "coef_std": 0.19291735303766647,
+          "cv_auc_base": 0.7427371498922746,
+          "cv_auc_full": 0.7407182209910743,
+          "cv_auc_gain": -0.0020189289012002565,
+          "cv_auc_sd_base": 0.010534084419288771,
+          "cv_auc_sd_full": 0.00915398236048221
+        },
+        "partial_spearman_CDR_q_BH": 0.003047177843331722,
+        "partial_spearman_MMSE_q_BH": 0.043561391037681134
+      },
+      "alpha_norm": {
+        "label": "worst Nash α/n",
+        "mean_CDR0": 0.2615214646464647,
+        "mean_CDRpos": 0.2687357445421962,
+        "auc_unadjusted_CDRpos_higher": 0.6494735663082437,
+        "auc_ci95": [
+          0.5696124551971327,
+          0.7251358086917562
+        ],
+        "mannwhitney_p": 0.0003782128979241005,
+        "partial_spearman_CDR_adj_age_sex": {
+          "r": 0.27048972584488146,
+          "p": 0.00018102183780281496,
+          "n": 189,
+          "p_perm": 0.00019998000199980003
+        },
+        "partial_spearman_MMSE_adj_age_sex": {
+          "r": -0.185279472622949,
+          "p": 0.01112684903892619,
+          "n": 189,
+          "p_perm": 0.010298970102989701
+        },
+        "spearman_with_age": {
+          "r": 0.09981649403023554,
+          "p": 0.1717627054144398,
+          "n": 189
+        },
+        "incremental_over_age_sex_nWBV": {
+          "LR_chi2": 3.733306177452249,
+          "LR_p": 0.0533377198834178,
+          "coef_std": 0.33256270484753936,
+          "cv_auc_base": 0.7427371498922746,
+          "cv_auc_full": 0.7488419513696523,
+          "cv_auc_gain": 0.006104801477377686,
+          "cv_auc_sd_base": 0.010534084419288771,
+          "cv_auc_sd_full": 0.009643538246404208
+        },
+        "partial_spearman_CDR_q_BH": 0.0009051091890140748,
+        "partial_spearman_MMSE_q_BH": 0.04139976095627955
+      },
+      "poa": {
+        "label": "price of anarchy α/γ",
+        "mean_CDR0": 1.8147720490810226,
+        "mean_CDRpos": 1.8140039307340736,
+        "auc_unadjusted_CDRpos_higher": 0.49910394265232977,
+        "auc_ci95": [
+          0.41509296594982076,
+          0.5841257840501792
+        ],
+        "mannwhitney_p": 0.984084904280947,
+        "partial_spearman_CDR_adj_age_sex": {
+          "r": 0.01110524170695609,
+          "p": 0.8800953912455443,
+          "n": 189,
+          "p_perm": 0.8788121187881212
+        },
+        "partial_spearman_MMSE_adj_age_sex": {
+          "r": 0.03701607844845516,
+          "p": 0.6149884373081279,
+          "n": 189,
+          "p_perm": 0.611038896110389
+        },
+        "spearman_with_age": {
+          "r": -0.06362240407642251,
+          "p": 0.3844411333398901,
+          "n": 189
+        },
+        "incremental_over_age_sex_nWBV": {
+          "LR_chi2": 0.785974916577544,
+          "LR_p": 0.37532000409104194,
+          "coef_std": 0.14672901141582997,
+          "cv_auc_base": 0.7427371498922746,
+          "cv_auc_full": 0.7395136195752539,
+          "cv_auc_gain": -0.0032235303170207175,
+          "cv_auc_sd_base": 0.010534084419288771,
+          "cv_auc_sd_full": 0.012743784584336167
+        },
+        "partial_spearman_CDR_q_BH": 0.8800953912455443,
+        "partial_spearman_MMSE_q_BH": 0.6149884373081279
+      },
+      "n_isolated": {
+        "label": "isolated regions",
+        "mean_CDR0": 2.555555555555556,
+        "mean_CDRpos": 2.9605734767025087,
+        "auc_unadjusted_CDRpos_higher": 0.6195116487455197,
+        "auc_ci95": [
+          0.542726534498208,
+          0.6983100918458782
+        ],
+        "mannwhitney_p": 0.004463713374464864,
+        "partial_spearman_CDR_adj_age_sex": {
+          "r": 0.23792303197018105,
+          "p": 0.001041949627241648,
+          "n": 189,
+          "p_perm": 0.0007999200079992001
+        },
+        "partial_spearman_MMSE_adj_age_sex": {
+          "r": -0.15240898708257833,
+          "p": 0.037308874298726126,
+          "n": 189,
+          "p_perm": 0.0367963203679632
+        },
+        "spearman_with_age": {
+          "r": 0.11782140714399,
+          "p": 0.10638435010735532,
+          "n": 189
+        },
+        "incremental_over_age_sex_nWBV": {
+          "LR_chi2": 2.308781011285646,
+          "LR_p": 0.1286449017363487,
+          "coef_std": 0.2602615982802054,
+          "cv_auc_base": 0.7427371498922746,
+          "cv_auc_full": 0.7455212373037857,
+          "cv_auc_gain": 0.002784087411511149,
+          "cv_auc_sd_base": 0.010534084419288771,
+          "cv_auc_sd_full": 0.010408546513449015
+        },
+        "partial_spearman_CDR_q_BH": 0.00260487406810412,
+        "partial_spearman_MMSE_q_BH": 0.046636092873407656
+      },
+      "_reference_predictors": {
+        "nWBV (lower = positive)": 0.7208781362007168,
+        "Age (higher = positive)": 0.5359543010752689,
+        "MMSE (lower = positive)": 0.8768481182795699
+      },
+      "_sample": {
+        "n": 189,
+        "n_CDR0": 96,
+        "n_CDRpos": 93,
+        "n_with_MMSE": 189,
+        "fdr_families": {
+          "A": "5 game indices x CDR (BH)",
+          "B": "5 game indices x MMSE (BH)",
+          "C": "66 (or n_regions) node-level tests (BH)",
+          "D": "all edge-wise group tests (BH)"
+        }
+      }
+    },
+    "primary_index_by_density": [
+      {
+        "density": 0.05,
+        "partial_rho_CDR": 0.23027732345507285,
+        "p": 0.0015212374383935462,
+        "auc": 0.6290882616487455
+      },
+      {
+        "density": 0.1,
+        "partial_rho_CDR": 0.20658745835405937,
+        "p": 0.004557310872467174,
+        "auc": 0.6142473118279569
+      },
+      {
+        "density": 0.15,
+        "partial_rho_CDR": 0.20278659484860942,
+        "p": 0.005378403130689555,
+        "auc": 0.5936379928315412
+      },
+      {
+        "density": 0.2,
+        "partial_rho_CDR": 0.07390467066735364,
+        "p": 0.31478603643654274,
+        "auc": 0.5311379928315411
+      },
+      {
+        "density": 0.25,
+        "partial_rho_CDR": 0.01844005656543093,
+        "p": 0.8022049674739313,
+        "auc": 0.5227374551971327
+      },
+      {
+        "density": 0.3,
+        "partial_rho_CDR": 0.05015657447072446,
+        "p": 0.4954216154466598,
+        "auc": 0.5161850358422939
+      }
+    ],
+    "node_level_significant_FDR05": []
+  },
+  "reliability": {
+    "n_pairs": 19,
+    "age_range": [
+      19.0,
+      34.0
+    ],
+    "icc_indices": {
+      "gamma_norm": {
+        "icc": 0.5241909644344761,
+        "lo": 0.005688738836515879,
+        "hi": 0.7552186137315551
+      },
+      "ind_dom_norm": {
+        "icc": 0.537267582861763,
+        "lo": 0.06005467348664305,
+        "hi": 0.755624279456886
+      },
+      "alpha_norm": {
+        "icc": 0.5325235735975694,
+        "lo": 0.19136460313311796,
+        "hi": 0.7577149886293151
+      },
+      "poa": {
+        "icc": 0.1226041225391692,
+        "lo": -0.30506655099583463,
+        "hi": 0.5180723155723961
+      },
+      "n_isolated": {
+        "icc": 0.3287949603739076,
+        "lo": -0.17941768787446855,
+        "hi": 0.6438624998152622
+      }
+    },
+    "within_mean_r": 0.9124930452860591,
+    "between_mean_r": 0.7227509983220243,
+    "edge_icc_median": 0.6923114725433528,
+    "edge_icc_quartiles": [
+      0.569225030444751,
+      0.7868918898162223
+    ]
+  },
+  "extensions": {
+    "weighted_game": {
+      "summary": {
+        "c=0.3 (cut-off r>=0.70)": {
+          "cost": 0.3,
+          "cutoff": 0.7,
+          "mean_density": 0.14389561056227726,
+          "density_range": [
+            0.10396270396270396,
+            0.17482517482517482
+          ],
+          "mean_gamma_n": 0.15007215007215008,
+          "mean_alpha_n": 0.26503126503126506,
+          "gamma_n_vs_CDR": {
+            "r": 0.21687221293985592,
+            "p": 0.0028696842620381116,
+            "lo": 0.08701998731189815,
+            "hi": 0.35358218765328286,
+            "n": 189
+          },
+          "graph_density_vs_CDR": {
+            "r": -0.026337850248241205,
+            "p": 0.7204841474117512,
+            "lo": -0.1698364074273271,
+            "hi": 0.1253253848390648,
+            "n": 189
+          },
+          "gamma_n_vs_CDR_adj_density": {
+            "r": 0.25458928558957555,
+            "p": 0.0004537179107763481,
+            "lo": 0.11382368823784726,
+            "hi": 0.3946212633379696,
+            "n": 189
+          }
+        },
+        "c=0.4 (cut-off r>=0.60)": {
+          "cost": 0.4,
+          "cutoff": 0.6,
+          "mean_density": 0.1917045917045917,
+          "density_range": [
+            0.14405594405594405,
+            0.22843822843822845
+          ],
+          "mean_gamma_n": 0.10493827160493828,
+          "mean_alpha_n": 0.2049062049062049,
+          "gamma_n_vs_CDR": {
+            "r": 0.13255963039033197,
+            "p": 0.07051926139294105,
+            "lo": -0.014034635179552817,
+            "hi": 0.2669073336713017,
+            "n": 189
+          },
+          "graph_density_vs_CDR": {
+            "r": -0.06415047269216882,
+            "p": 0.3830658222965681,
+            "lo": -0.21654387562474203,
+            "hi": 0.07880421050731452,
+            "n": 189
+          },
+          "gamma_n_vs_CDR_adj_density": {
+            "r": 0.11666358487613,
+            "p": 0.11279081820537501,
+            "lo": -0.02742640282935062,
+            "hi": 0.25790022136004104,
+            "n": 189
+          }
+        },
+        "c=0.5 (cut-off r>=0.50)": {
+          "cost": 0.5,
+          "cutoff": 0.5,
+          "mean_density": 0.23917070583737252,
+          "density_range": [
+            0.19114219114219114,
+            0.27645687645687644
+          ],
+          "mean_gamma_n": 0.0788039121372455,
+          "mean_alpha_n": 0.16514349847683185,
+          "gamma_n_vs_CDR": {
+            "r": 0.07575586336792318,
+            "p": 0.3027841309615485,
+            "lo": -0.0729261020929802,
+            "hi": 0.2234177972906051,
+            "n": 189
+          },
+          "graph_density_vs_CDR": {
+            "r": -0.06714173026728094,
+            "p": 0.36123001592168114,
+            "lo": -0.207573802688034,
+            "hi": 0.06955261270015788,
+            "n": 189
+          },
+          "gamma_n_vs_CDR_adj_density": {
+            "r": 0.04403601196358163,
+            "p": 0.5506328287850211,
+            "lo": -0.1112776627572549,
+            "hi": 0.19048497986486856,
+            "n": 189
+          }
+        }
+      },
+      "rows": [
+        {
+          "config": "weighted game c=0.3 (r>=0.70): γ/n",
+          "r": 0.21687221293985592,
+          "lo": 0.08701998731189815,
+          "hi": 0.35358218765328286
+        },
+        {
+          "config": "weighted game c=0.3: γ/n adjusted for graph density",
+          "r": 0.25458928558957555,
+          "lo": 0.11382368823784726,
+          "hi": 0.3946212633379696
+        },
+        {
+          "config": "weighted game c=0.4 (r>=0.60): γ/n",
+          "r": 0.13255963039033197,
+          "lo": -0.014034635179552817,
+          "hi": 0.2669073336713017
+        },
+        {
+          "config": "weighted game c=0.4: γ/n adjusted for graph density",
+          "r": 0.11666358487613,
+          "lo": -0.02742640282935062,
+          "hi": 0.25790022136004104
+        },
+        {
+          "config": "weighted game c=0.5 (r>=0.50): γ/n",
+          "r": 0.07575586336792318,
+          "lo": -0.0729261020929802,
+          "hi": 0.2234177972906051
+        },
+        {
+          "config": "weighted game c=0.5: γ/n adjusted for graph density",
+          "r": 0.04403601196358163,
+          "lo": -0.1112776627572549,
+          "hi": 0.19048497986486856
+        }
+      ],
+      "note": "unlike the fixed-density analysis, graph density varies between subjects here; hence the density-adjusted estimate"
+    },
+    "null_model": {
+      "summary": {
+        "γ/n observed": {
+          "r": 0.2500229621963293,
+          "p": 0.0005583837336448522,
+          "lo": 0.10240396819627581,
+          "hi": 0.38754062898714475,
+          "n": 189
+        },
+        "γ/n of the degree-preserving null": {
+          "r": 0.22872205702177525,
+          "p": 0.001640549418111613,
+          "lo": 0.08703120958051118,
+          "hi": 0.36809738718133417,
+          "n": 189
+        },
+        "γ/n observed minus null": {
+          "r": 0.03213852028419417,
+          "p": 0.6623625422568792,
+          "lo": -0.11507530149360692,
+          "hi": 0.17450239115665458,
+          "n": 189
+        },
+        "α/n observed": {
+          "r": 0.23359514271659806,
+          "p": 0.0012927704635720526,
+          "lo": 0.08711330378310439,
+          "hi": 0.37468666214722113,
+          "n": 189
+        },
+        "α/n observed minus null": {
+          "r": -0.08374408480463559,
+          "p": 0.25449159709512,
+          "lo": -0.2235392524350631,
+          "hi": 0.053485124163906536,
+          "n": 189
+        },
+        "mean_gamma_n_observed": 0.3117684784351451,
+        "mean_gamma_n_null": 0.31445807279140614
+      },
+      "rows": [
+        {
+          "config": "null model: γ/n observed",
+          "r": 0.2500229621963293,
+          "lo": 0.10240396819627581,
+          "hi": 0.38754062898714475
+        },
+        {
+          "config": "null model: γ/n of the degree-preserving null",
+          "r": 0.22872205702177525,
+          "lo": 0.08703120958051118,
+          "hi": 0.36809738718133417
+        },
+        {
+          "config": "null model: γ/n observed minus null",
+          "r": 0.03213852028419417,
+          "lo": -0.11507530149360692,
+          "hi": 0.17450239115665458
+        },
+        {
+          "config": "null model: α/n observed",
+          "r": 0.23359514271659806,
+          "lo": 0.08711330378310439,
+          "hi": 0.37468666214722113
+        },
+        {
+          "config": "null model: α/n observed minus null",
+          "r": -0.08374408480463559,
+          "lo": -0.2235392524350631,
+          "hi": 0.053485124163906536
+        }
+      ],
+      "densities": [
+        0.05,
+        0.1
+      ],
+      "n_rewire": 10,
+      "reading": "observed - null isolates what the graph's geometry adds beyond its degree sequence"
+    },
+    "incapable_regions": {
+      "summary": {
+        "z0=1.5": {
+          "mean_incapable_regions": 7.873015873015873,
+          "mean_uncovered_share": 0.031990540323873655,
+          "uncovered_share_vs_CDR": {
+            "r": 0.3757016862127643,
+            "p": 1.1669477848861879e-07,
+            "lo": 0.23269874980107322,
+            "hi": 0.4923836799424681,
+            "n": 189
+          },
+          "n_incapable_vs_CDR": {
+            "r": 0.40361962120786204,
+            "p": 1.016393893420905e-08,
+            "lo": 0.2779392225215766,
+            "hi": 0.5303198362878636,
+            "n": 189
+          },
+          "uncovered_share_vs_CDR_adj_n_incapable": {
+            "r": 0.03562588739359355,
+            "p": 0.6292731094745885,
+            "lo": -0.09877971209638525,
+            "hi": 0.16551014713402545,
+            "n": 189
+          }
+        },
+        "z0=2": {
+          "mean_incapable_regions": 3.5502645502645502,
+          "mean_uncovered_share": 0.012912457912457912,
+          "uncovered_share_vs_CDR": {
+            "r": 0.3576013563798638,
+            "p": 5.04794009865561e-07,
+            "lo": 0.2191115154639848,
+            "hi": 0.4769624031855888,
+            "n": 189
+          },
+          "n_incapable_vs_CDR": {
+            "r": 0.3709920980459249,
+            "p": 1.723129291962081e-07,
+            "lo": 0.2326332979443206,
+            "hi": 0.5050103866088881,
+            "n": 189
+          },
+          "uncovered_share_vs_CDR_adj_n_incapable": {
+            "r": 0.07433625511830139,
+            "p": 0.3132755030129979,
+            "lo": -0.07402083267065288,
+            "hi": 0.2160722667488682,
+            "n": 189
+          }
+        }
+      },
+      "rows": [
+        {
+          "config": "incapable regions (z0=1.5): uncovered share",
+          "r": 0.3757016862127643,
+          "lo": 0.23269874980107322,
+          "hi": 0.4923836799424681
+        },
+        {
+          "config": "incapable regions (z0=1.5): number of incapable regions alone",
+          "r": 0.40361962120786204,
+          "lo": 0.2779392225215766,
+          "hi": 0.5303198362878636
+        },
+        {
+          "config": "incapable regions (z0=1.5): uncovered share | number of incapable regions",
+          "r": 0.03562588739359355,
+          "lo": -0.09877971209638525,
+          "hi": 0.16551014713402545
+        },
+        {
+          "config": "incapable regions (z0=2): uncovered share",
+          "r": 0.3576013563798638,
+          "lo": 0.2191115154639848,
+          "hi": 0.4769624031855888
+        },
+        {
+          "config": "incapable regions (z0=2): number of incapable regions alone",
+          "r": 0.3709920980459249,
+          "lo": 0.2326332979443206,
+          "hi": 0.5050103866088881
+        },
+        {
+          "config": "incapable regions (z0=2): uncovered share | number of incapable regions",
+          "r": 0.07433625511830139,
+          "lo": -0.07402083267065288,
+          "hi": 0.2160722667488682
+        }
+      ],
+      "caveat": "thickness is also one of the 8 features of the network and defines the incapable regions: this analysis is partly circular and is meant to show how the game turns regional atrophy into a coverage loss, not to provide independent evidence"
+    },
+    "runtime_seconds": 173.5
+  }
+}

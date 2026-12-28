@@ -1,0 +1,7 @@
+move_order,spe_investors,n_investors,payoff[lh_lateraloccipital],payoff[lh_superiorparietal],payoff[lh_postcentral],outcome_is_simultaneous_nash
+lh_lateraloccipital -> lh_superiorparietal -> lh_postcentral,"lh_lateraloccipital, lh_postcentral",2,0.6000,1.0000,0.6000,True
+lh_lateraloccipital -> lh_postcentral -> lh_superiorparietal,lh_superiorparietal,1,1.0000,0.6000,1.0000,True
+lh_superiorparietal -> lh_lateraloccipital -> lh_postcentral,"lh_lateraloccipital, lh_postcentral",2,0.6000,1.0000,0.6000,True
+lh_superiorparietal -> lh_postcentral -> lh_lateraloccipital,"lh_lateraloccipital, lh_postcentral",2,0.6000,1.0000,0.6000,True
+lh_postcentral -> lh_lateraloccipital -> lh_superiorparietal,lh_superiorparietal,1,1.0000,0.6000,1.0000,True
+lh_postcentral -> lh_superiorparietal -> lh_lateraloccipital,"lh_lateraloccipital, lh_postcentral",2,0.6000,1.0000,0.6000,True

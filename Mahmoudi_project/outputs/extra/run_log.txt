@@ -1,0 +1,11 @@
+18:55:20 INFO run started; config: {"data_dir": "../data", "metadata_csv": "oasis_cross-sectional.csv", "out_dir": "../outputs", "session": "MR1", "retest_session": "MR2", "age_min": 60.0, "require_cdr": true, "atlas": "aparc", "features": ["SurfArea", "GrayVol", "ThickAvg", "ThickStd", "MeanCurv", "GausCurv", "FoldInd", "CurvInd"], "exclude_patterns": ["^unknown$", "^corpuscallosum$", "medial_wall", "lat_fissure"], "threshold_mode": "positive", "adjust_covariates": false, "adjust_vars": ["Age", "SexM", "eTIV"], "graph_density": 0.1, "density_grid": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3], "cost": 0.4, "focal_pair": ["lh_entorhinal", "rh_entorhinal"], "n_samples": 200, "ilp_time_limit": 60.0, "robustness_densities": [0.05, 0.1], "n_rewire": 10, "robustness_taus": [0.5, 0.6, 0.7], "incapable_z0": [1.5, 2.0], "incapable_cost": 1.5, "run_extensions": true, "rewire_densities": [0.05, 0.1], "weighted_costs": [0.3, 0.4, 0.5], "incapable_z": [1.5, 2.0], "sens_densities": [0.05, 0.1], "n_boot": 2000, "n_perm": 10000, "cv_repeats": 20, "seed": 20240601, "primary_index": "gamma_norm"}
+18:55:21 INFO cohort: 416 MR1 scans -> 235 with CDR -> 198 aged>=60 -> 189 with stats folder
+18:55:21 WARNING 9 eligible subjects have no stats folder: ['OAS1_0053_MR1', 'OAS1_0110_MR1', 'OAS1_0185_MR1', 'OAS1_0317_MR1', 'OAS1_0352_MR1', 'OAS1_0373_MR1', 'OAS1_0402_MR1', 'OAS1_0405_MR1', 'OAS1_0430_MR1']
+18:55:32 INFO built 227 similarity matrices (66 regions, 8 features) in 3.6s
+18:55:39 INFO phase 1 done: 66 nodes, 214 edges, 10 isolated
+18:55:39 INFO cohort: 416 MR1 scans -> 235 with CDR -> 198 aged>=60 -> 189 with stats folder
+18:55:39 WARNING 9 eligible subjects have no stats folder: ['OAS1_0053_MR1', 'OAS1_0110_MR1', 'OAS1_0185_MR1', 'OAS1_0317_MR1', 'OAS1_0352_MR1', 'OAS1_0373_MR1', 'OAS1_0402_MR1', 'OAS1_0405_MR1', 'OAS1_0430_MR1']
+18:55:40 INFO using cached similarity matrices (msn_aparc_cb7e449422147299.npz)
+18:58:14 INFO subject-level game indices: 1134 graphs in 149.3s
+19:03:32 INFO extensions done in 173.5s
+19:03:33 INFO phase 2 done in 492.0s (consistency check passed)

@@ -1,0 +1,234 @@
+{
+  "n_subjects": 189,
+  "cohort_funnel": {
+    "scans_session": 416,
+    "with_cdr": 235,
+    "age_ok": 198,
+    "with_stats_folder": 189
+  },
+  "eligible_without_stats_folder": [
+    "OAS1_0053_MR1",
+    "OAS1_0110_MR1",
+    "OAS1_0185_MR1",
+    "OAS1_0317_MR1",
+    "OAS1_0352_MR1",
+    "OAS1_0373_MR1",
+    "OAS1_0402_MR1",
+    "OAS1_0405_MR1",
+    "OAS1_0430_MR1"
+  ],
+  "unreadable_or_inconsistent_scans": [],
+  "groups": {
+    "CDR=0": 96,
+    "CDR>0": 93
+  },
+  "cdr_levels": {
+    "0.0": 96,
+    "0.5": 68,
+    "1.0": 23,
+    "2.0": 2
+  },
+  "atlas": "aparc",
+  "n_regions": 66,
+  "features": [
+    "SurfArea",
+    "GrayVol",
+    "ThickAvg",
+    "ThickStd",
+    "MeanCurv",
+    "GausCurv",
+    "FoldInd",
+    "CurvInd"
+  ],
+  "threshold_mode": "positive",
+  "covariate_adjusted": false,
+  "graph_density": 0.1,
+  "n_edges": 214,
+  "n_isolated_nodes": 10,
+  "n_components": 18,
+  "mean_degree": 6.484848484848484,
+  "n_interhemispheric_edges": 120,
+  "top_degree_nodes": [
+    {
+      "node": "lh_superiorparietal",
+      "degree": 17
+    },
+    {
+      "node": "rh_inferiorparietal",
+      "degree": 17
+    },
+    {
+      "node": "lh_inferiorparietal",
+      "degree": 16
+    },
+    {
+      "node": "lh_superiorfrontal",
+      "degree": 16
+    },
+    {
+      "node": "rh_precuneus",
+      "degree": 16
+    },
+    {
+      "node": "rh_superiorparietal",
+      "degree": 16
+    },
+    {
+      "node": "lh_postcentral",
+      "degree": 15
+    },
+    {
+      "node": "rh_superiorfrontal",
+      "degree": 15
+    },
+    {
+      "node": "lh_precuneus",
+      "degree": 14
+    },
+    {
+      "node": "rh_postcentral",
+      "degree": 14
+    }
+  ],
+  "age_by_group": {
+    "CDR=0": {
+      "mean": 75.73,
+      "std": 8.98,
+      "min": 60,
+      "max": 94
+    },
+    "CDR>0": {
+      "mean": 76.67,
+      "std": 7.31,
+      "min": 62,
+      "max": 96
+    }
+  },
+  "sex_by_group": {
+    "CDR=0": 0.25,
+    "CDR>0": 0.419
+  },
+  "mean_edge_correlation_between_features": {
+    "SurfArea": {
+      "SurfArea": 1.0,
+      "GrayVol": 0.972,
+      "ThickAvg": -0.238,
+      "ThickStd": -0.103,
+      "MeanCurv": -0.159,
+      "GausCurv": -0.137,
+      "FoldInd": 0.769,
+      "CurvInd": 0.887
+    },
+    "GrayVol": {
+      "SurfArea": 0.972,
+      "GrayVol": 1.0,
+      "ThickAvg": -0.07,
+      "ThickStd": 0.0,
+      "MeanCurv": -0.112,
+      "GausCurv": -0.09,
+      "FoldInd": 0.757,
+      "CurvInd": 0.88
+    },
+    "ThickAvg": {
+      "SurfArea": -0.238,
+      "GrayVol": -0.07,
+      "ThickAvg": 1.0,
+      "ThickStd": 0.414,
+      "MeanCurv": 0.334,
+      "GausCurv": 0.26,
+      "FoldInd": -0.198,
+      "CurvInd": -0.2
+    },
+    "ThickStd": {
+      "SurfArea": -0.103,
+      "GrayVol": 0.0,
+      "ThickAvg": 0.414,
+      "ThickStd": 1.0,
+      "MeanCurv": 0.138,
+      "GausCurv": 0.235,
+      "FoldInd": -0.004,
+      "CurvInd": -0.008
+    },
+    "MeanCurv": {
+      "SurfArea": -0.159,
+      "GrayVol": -0.112,
+      "ThickAvg": 0.334,
+      "ThickStd": 0.138,
+      "MeanCurv": 1.0,
+      "GausCurv": 0.79,
+      "FoldInd": 0.053,
+      "CurvInd": 0.062
+    },
+    "GausCurv": {
+      "SurfArea": -0.137,
+      "GrayVol": -0.09,
+      "ThickAvg": 0.26,
+      "ThickStd": 0.235,
+      "MeanCurv": 0.79,
+      "GausCurv": 1.0,
+      "FoldInd": 0.124,
+      "CurvInd": 0.162
+    },
+    "FoldInd": {
+      "SurfArea": 0.769,
+      "GrayVol": 0.757,
+      "ThickAvg": -0.198,
+      "ThickStd": -0.004,
+      "MeanCurv": 0.053,
+      "GausCurv": 0.124,
+      "FoldInd": 1.0,
+      "CurvInd": 0.825
+    },
+    "CurvInd": {
+      "SurfArea": 0.887,
+      "GrayVol": 0.88,
+      "ThickAvg": -0.2,
+      "ThickStd": -0.008,
+      "MeanCurv": 0.062,
+      "GausCurv": 0.162,
+      "FoldInd": 0.825,
+      "CurvInd": 1.0
+    }
+  },
+  "threshold_ties_across_subjects_and_densities": 0,
+  "tie_rule": "stable sort of the upper triangle (row-major pair order); no tie occurred",
+  "group_graphs": {
+    "edge_jaccard_between_group_graphs": 0.7983193277310925,
+    "n_edges_tested": 2145,
+    "n_edges_fdr05": 1,
+    "min_q": 0.009783037497491334,
+    "top_edges": [
+      {
+        "edge": "rh_middletemporal -- rh_posteriorcingulate",
+        "p": 4.560856642187102e-06,
+        "q": 0.009783037497491334,
+        "mean_z_diff_CDRpos_minus_CDR0": 0.30009310493580377
+      },
+      {
+        "edge": "lh_posteriorcingulate -- rh_middletemporal",
+        "p": 6.731042296883444e-05,
+        "q": 0.07219042863407493,
+        "mean_z_diff_CDRpos_minus_CDR0": 0.2791963380012283
+      },
+      {
+        "edge": "lh_parsorbitalis -- rh_middletemporal",
+        "p": 0.0002239295082733707,
+        "q": 0.08931048533330577,
+        "mean_z_diff_CDRpos_minus_CDR0": 0.2394847811620901
+      },
+      {
+        "edge": "rh_cuneus -- rh_superiortemporal",
+        "p": 0.0002359285165956602,
+        "q": 0.08931048533330577,
+        "mean_z_diff_CDRpos_minus_CDR0": 0.19843857732140224
+      },
+      {
+        "edge": "rh_parahippocampal -- rh_pericalcarine",
+        "p": 0.0002359285165956602,
+        "q": 0.08931048533330577,
+        "mean_z_diff_CDRpos_minus_CDR0": 0.22890964838188743
+      }
+    ]
+  },
+  "n_retest_pairs": 19
+}

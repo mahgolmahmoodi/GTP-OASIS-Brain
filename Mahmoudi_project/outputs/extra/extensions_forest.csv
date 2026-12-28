@@ -1,0 +1,18 @@
+config,r,lo,hi
+weighted game c=0.3 (r>=0.70): γ/n,0.2169,0.0870,0.3536
+weighted game c=0.3: γ/n adjusted for graph density,0.2546,0.1138,0.3946
+weighted game c=0.4 (r>=0.60): γ/n,0.1326,-0.0140,0.2669
+weighted game c=0.4: γ/n adjusted for graph density,0.1167,-0.0274,0.2579
+weighted game c=0.5 (r>=0.50): γ/n,0.0758,-0.0729,0.2234
+weighted game c=0.5: γ/n adjusted for graph density,0.0440,-0.1113,0.1905
+null model: γ/n observed,0.2500,0.1024,0.3875
+null model: γ/n of the degree-preserving null,0.2287,0.0870,0.3681
+null model: γ/n observed minus null,0.0321,-0.1151,0.1745
+null model: α/n observed,0.2336,0.0871,0.3747
+null model: α/n observed minus null,-0.0837,-0.2235,0.0535
+incapable regions (z0=1.5): uncovered share,0.3757,0.2327,0.4924
+incapable regions (z0=1.5): number of incapable regions alone,0.4036,0.2779,0.5303
+incapable regions (z0=1.5): uncovered share | number of incapable regions,0.0356,-0.0988,0.1655
+incapable regions (z0=2): uncovered share,0.3576,0.2191,0.4770
+incapable regions (z0=2): number of incapable regions alone,0.3710,0.2326,0.5050
+incapable regions (z0=2): uncovered share | number of incapable regions,0.0743,-0.0740,0.2161

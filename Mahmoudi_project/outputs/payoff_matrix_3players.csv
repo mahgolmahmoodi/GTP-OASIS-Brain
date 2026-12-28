@@ -1,0 +1,9 @@
+cost_c,s[lh_lateraloccipital],s[lh_superiorparietal],s[lh_postcentral],n_investors,n_uncovered,u[lh_lateraloccipital],u[lh_superiorparietal],u[lh_postcentral],pure_nash
+0.400000,Free-ride,Free-ride,Free-ride,0,3,0.000000,0.000000,0.000000,False
+0.400000,Free-ride,Free-ride,Invest,1,1,0.000000,1.000000,0.600000,False
+0.400000,Free-ride,Invest,Free-ride,1,0,1.000000,0.600000,1.000000,True
+0.400000,Free-ride,Invest,Invest,2,0,1.000000,0.600000,0.600000,False
+0.400000,Invest,Free-ride,Free-ride,1,1,0.600000,1.000000,0.000000,False
+0.400000,Invest,Free-ride,Invest,2,0,0.600000,1.000000,0.600000,True
+0.400000,Invest,Invest,Free-ride,2,0,0.600000,0.600000,1.000000,False
+0.400000,Invest,Invest,Invest,3,0,0.600000,0.600000,0.600000,False

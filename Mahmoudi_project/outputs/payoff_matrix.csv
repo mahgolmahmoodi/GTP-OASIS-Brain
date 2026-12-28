@@ -1,0 +1,5 @@
+cost_c,row_player,col_player,edge_weight_r,row_strategy,col_strategy,outcome,n_investors,good_provided,u_row,u_col,pure_nash
+0.400000,lh_entorhinal,rh_entorhinal,0.855325,Invest,Invest,both regions pay: redundant provision (good provided twice),2,True,0.600000,0.600000,False
+0.400000,lh_entorhinal,rh_entorhinal,0.855325,Invest,Free-ride,"row region pays, column region free-rides: efficient provision",1,True,0.600000,1.000000,True
+0.400000,lh_entorhinal,rh_entorhinal,0.855325,Free-ride,Invest,"column region pays, row region free-rides: efficient provision",1,True,1.000000,0.600000,True
+0.400000,lh_entorhinal,rh_entorhinal,0.855325,Free-ride,Free-ride,nobody pays: the good is not provided (both uncovered),0,False,0.000000,0.000000,False

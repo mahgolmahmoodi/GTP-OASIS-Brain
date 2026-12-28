@@ -1,0 +1,87 @@
+{
+  "data_dir": "../data",
+  "metadata_csv": "oasis_cross-sectional.csv",
+  "out_dir": "../outputs",
+  "session": "MR1",
+  "retest_session": "MR2",
+  "age_min": 60.0,
+  "require_cdr": true,
+  "atlas": "aparc",
+  "features": [
+    "SurfArea",
+    "GrayVol",
+    "ThickAvg",
+    "ThickStd",
+    "MeanCurv",
+    "GausCurv",
+    "FoldInd",
+    "CurvInd"
+  ],
+  "exclude_patterns": [
+    "^unknown$",
+    "^corpuscallosum$",
+    "medial_wall",
+    "lat_fissure"
+  ],
+  "threshold_mode": "positive",
+  "adjust_covariates": false,
+  "adjust_vars": [
+    "Age",
+    "SexM",
+    "eTIV"
+  ],
+  "graph_density": 0.1,
+  "density_grid": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "cost": 0.4,
+  "focal_pair": [
+    "lh_entorhinal",
+    "rh_entorhinal"
+  ],
+  "n_samples": 200,
+  "ilp_time_limit": 60.0,
+  "robustness_densities": [
+    0.05,
+    0.1
+  ],
+  "n_rewire": 10,
+  "robustness_taus": [
+    0.5,
+    0.6,
+    0.7
+  ],
+  "incapable_z0": [
+    1.5,
+    2.0
+  ],
+  "incapable_cost": 1.5,
+  "run_extensions": true,
+  "rewire_densities": [
+    0.05,
+    0.1
+  ],
+  "weighted_costs": [
+    0.3,
+    0.4,
+    0.5
+  ],
+  "incapable_z": [
+    1.5,
+    2.0
+  ],
+  "sens_densities": [
+    0.05,
+    0.1
+  ],
+  "n_boot": 2000,
+  "n_perm": 10000,
+  "cv_repeats": 20,
+  "seed": 20240601,
+  "primary_index": "gamma_norm"
+}

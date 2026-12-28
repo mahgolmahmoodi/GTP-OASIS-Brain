@@ -1,0 +1,66 @@
+lh_bankssts: rh_bankssts
+lh_caudalanteriorcingulate: lh_posteriorcingulate, lh_temporalpole, rh_caudalanteriorcingulate, rh_temporalpole
+lh_caudalmiddlefrontal: rh_caudalmiddlefrontal
+lh_cuneus: lh_pericalcarine, rh_cuneus, rh_lingual, rh_pericalcarine
+lh_entorhinal: lh_isthmuscingulate, lh_rostralanteriorcingulate, lh_temporalpole, rh_entorhinal, rh_isthmuscingulate, rh_rostralanteriorcingulate, rh_temporalpole
+lh_fusiform: rh_fusiform
+lh_inferiorparietal: lh_lateraloccipital, lh_postcentral, lh_precentral, lh_precuneus, lh_rostralmiddlefrontal, lh_superiorfrontal, lh_superiorparietal, lh_supramarginal, rh_inferiorparietal, rh_lateraloccipital, rh_postcentral, rh_precentral, rh_precuneus, rh_rostralmiddlefrontal, rh_superiorfrontal, rh_superiorparietal
+lh_inferiortemporal: no neighbor
+lh_isthmuscingulate: lh_entorhinal, lh_rostralanteriorcingulate, rh_entorhinal, rh_isthmuscingulate, rh_medialorbitofrontal
+lh_lateraloccipital: lh_inferiorparietal, lh_precuneus, lh_rostralmiddlefrontal, lh_superiorfrontal, lh_superiorparietal, rh_inferiorparietal, rh_lateraloccipital, rh_precuneus, rh_rostralmiddlefrontal, rh_superiorfrontal, rh_superiorparietal
+lh_lateralorbitofrontal: no neighbor
+lh_lingual: lh_pericalcarine, rh_cuneus, rh_lingual, rh_pericalcarine
+lh_medialorbitofrontal: rh_medialorbitofrontal
+lh_middletemporal: no neighbor
+lh_parahippocampal: rh_parahippocampal
+lh_paracentral: rh_paracentral
+lh_parsopercularis: rh_parsopercularis
+lh_parsorbitalis: lh_frontalpole, lh_rostralanteriorcingulate, lh_temporalpole, rh_caudalanteriorcingulate, rh_frontalpole, rh_parsorbitalis, rh_posteriorcingulate, rh_rostralanteriorcingulate, rh_temporalpole
+lh_parstriangularis: no neighbor
+lh_pericalcarine: lh_cuneus, lh_lingual, rh_cuneus, rh_lingual, rh_pericalcarine
+lh_postcentral: lh_inferiorparietal, lh_precentral, lh_precuneus, lh_superiorfrontal, lh_superiorparietal, lh_superiortemporal, lh_supramarginal, rh_fusiform, rh_inferiorparietal, rh_postcentral, rh_precentral, rh_precuneus, rh_superiorfrontal, rh_superiorparietal, rh_superiortemporal
+lh_posteriorcingulate: lh_caudalanteriorcingulate, lh_rostralanteriorcingulate, lh_temporalpole, rh_caudalanteriorcingulate, rh_parsorbitalis, rh_posteriorcingulate, rh_rostralanteriorcingulate, rh_temporalpole
+lh_precentral: lh_inferiorparietal, lh_postcentral, lh_superiorfrontal, lh_superiorparietal, lh_superiortemporal, lh_supramarginal, rh_inferiorparietal, rh_postcentral, rh_precentral, rh_precuneus, rh_superiorfrontal, rh_superiorparietal, rh_superiortemporal
+lh_precuneus: lh_inferiorparietal, lh_lateraloccipital, lh_postcentral, lh_rostralmiddlefrontal, lh_superiorfrontal, lh_superiorparietal, lh_supramarginal, rh_inferiorparietal, rh_lateraloccipital, rh_postcentral, rh_precuneus, rh_rostralmiddlefrontal, rh_superiorfrontal, rh_superiorparietal
+lh_rostralanteriorcingulate: lh_entorhinal, lh_frontalpole, lh_isthmuscingulate, lh_parsorbitalis, lh_posteriorcingulate, lh_temporalpole, rh_caudalanteriorcingulate, rh_entorhinal, rh_frontalpole, rh_parsorbitalis, rh_posteriorcingulate, rh_rostralanteriorcingulate, rh_temporalpole
+lh_rostralmiddlefrontal: lh_inferiorparietal, lh_lateraloccipital, lh_precuneus, lh_superiorparietal, rh_inferiorparietal, rh_lateraloccipital, rh_rostralmiddlefrontal, rh_superiorparietal
+lh_superiorfrontal: lh_inferiorparietal, lh_lateraloccipital, lh_postcentral, lh_precentral, lh_precuneus, lh_superiorparietal, lh_superiortemporal, lh_supramarginal, rh_inferiorparietal, rh_postcentral, rh_precentral, rh_precuneus, rh_rostralmiddlefrontal, rh_superiorfrontal, rh_superiorparietal, rh_superiortemporal
+lh_superiorparietal: lh_inferiorparietal, lh_lateraloccipital, lh_postcentral, lh_precentral, lh_precuneus, lh_rostralmiddlefrontal, lh_superiorfrontal, lh_supramarginal, rh_fusiform, rh_inferiorparietal, rh_lateraloccipital, rh_postcentral, rh_precentral, rh_precuneus, rh_rostralmiddlefrontal, rh_superiorfrontal, rh_superiorparietal
+lh_superiortemporal: lh_postcentral, lh_precentral, lh_superiorfrontal, rh_postcentral, rh_precentral, rh_superiorfrontal, rh_superiortemporal
+lh_supramarginal: lh_inferiorparietal, lh_postcentral, lh_precentral, lh_precuneus, lh_superiorfrontal, lh_superiorparietal, rh_inferiorparietal, rh_precentral, rh_precuneus, rh_superiorfrontal, rh_superiorparietal, rh_supramarginal
+lh_frontalpole: lh_parsorbitalis, lh_rostralanteriorcingulate, rh_frontalpole, rh_parsorbitalis, rh_posteriorcingulate, rh_rostralanteriorcingulate
+lh_temporalpole: lh_caudalanteriorcingulate, lh_entorhinal, lh_parsorbitalis, lh_posteriorcingulate, lh_rostralanteriorcingulate, rh_caudalanteriorcingulate, rh_entorhinal, rh_parsorbitalis, rh_posteriorcingulate, rh_rostralanteriorcingulate, rh_temporalpole
+lh_transversetemporal: no neighbor
+rh_bankssts: lh_bankssts
+rh_caudalanteriorcingulate: lh_caudalanteriorcingulate, lh_parsorbitalis, lh_posteriorcingulate, lh_rostralanteriorcingulate, lh_temporalpole, rh_entorhinal, rh_parsorbitalis, rh_posteriorcingulate, rh_rostralanteriorcingulate, rh_temporalpole
+rh_caudalmiddlefrontal: lh_caudalmiddlefrontal
+rh_cuneus: lh_cuneus, lh_lingual, lh_pericalcarine, rh_lingual, rh_pericalcarine
+rh_entorhinal: lh_entorhinal, lh_isthmuscingulate, lh_rostralanteriorcingulate, lh_temporalpole, rh_caudalanteriorcingulate, rh_rostralanteriorcingulate, rh_temporalpole
+rh_fusiform: lh_fusiform, lh_postcentral, lh_superiorparietal, rh_inferiorparietal, rh_postcentral, rh_precuneus
+rh_inferiorparietal: lh_inferiorparietal, lh_lateraloccipital, lh_postcentral, lh_precentral, lh_precuneus, lh_rostralmiddlefrontal, lh_superiorfrontal, lh_superiorparietal, lh_supramarginal, rh_fusiform, rh_lateraloccipital, rh_postcentral, rh_precentral, rh_precuneus, rh_rostralmiddlefrontal, rh_superiorfrontal, rh_superiorparietal
+rh_inferiortemporal: no neighbor
+rh_isthmuscingulate: lh_entorhinal, lh_isthmuscingulate, rh_medialorbitofrontal
+rh_lateraloccipital: lh_inferiorparietal, lh_lateraloccipital, lh_precuneus, lh_rostralmiddlefrontal, lh_superiorparietal, rh_inferiorparietal, rh_precuneus, rh_rostralmiddlefrontal, rh_superiorparietal
+rh_lateralorbitofrontal: no neighbor
+rh_lingual: lh_cuneus, lh_lingual, lh_pericalcarine, rh_cuneus, rh_pericalcarine
+rh_medialorbitofrontal: lh_isthmuscingulate, lh_medialorbitofrontal, rh_isthmuscingulate
+rh_middletemporal: no neighbor
+rh_parahippocampal: lh_parahippocampal
+rh_paracentral: lh_paracentral
+rh_parsopercularis: lh_parsopercularis
+rh_parsorbitalis: lh_frontalpole, lh_parsorbitalis, lh_posteriorcingulate, lh_rostralanteriorcingulate, lh_temporalpole, rh_caudalanteriorcingulate, rh_frontalpole, rh_posteriorcingulate, rh_rostralanteriorcingulate, rh_temporalpole
+rh_parstriangularis: no neighbor
+rh_pericalcarine: lh_cuneus, lh_lingual, lh_pericalcarine, rh_cuneus, rh_lingual
+rh_postcentral: lh_inferiorparietal, lh_postcentral, lh_precentral, lh_precuneus, lh_superiorfrontal, lh_superiorparietal, lh_superiortemporal, rh_fusiform, rh_inferiorparietal, rh_precentral, rh_precuneus, rh_superiorfrontal, rh_superiorparietal, rh_superiortemporal
+rh_posteriorcingulate: lh_frontalpole, lh_parsorbitalis, lh_posteriorcingulate, lh_rostralanteriorcingulate, lh_temporalpole, rh_caudalanteriorcingulate, rh_frontalpole, rh_parsorbitalis, rh_rostralanteriorcingulate, rh_temporalpole
+rh_precentral: lh_inferiorparietal, lh_postcentral, lh_precentral, lh_superiorfrontal, lh_superiorparietal, lh_superiortemporal, lh_supramarginal, rh_inferiorparietal, rh_postcentral, rh_precuneus, rh_superiorfrontal, rh_superiorparietal, rh_superiortemporal
+rh_precuneus: lh_inferiorparietal, lh_lateraloccipital, lh_postcentral, lh_precentral, lh_precuneus, lh_superiorfrontal, lh_superiorparietal, lh_supramarginal, rh_fusiform, rh_inferiorparietal, rh_lateraloccipital, rh_postcentral, rh_precentral, rh_rostralmiddlefrontal, rh_superiorfrontal, rh_superiorparietal
+rh_rostralanteriorcingulate: lh_entorhinal, lh_frontalpole, lh_parsorbitalis, lh_posteriorcingulate, lh_rostralanteriorcingulate, lh_temporalpole, rh_caudalanteriorcingulate, rh_entorhinal, rh_frontalpole, rh_parsorbitalis, rh_posteriorcingulate, rh_temporalpole
+rh_rostralmiddlefrontal: lh_inferiorparietal, lh_lateraloccipital, lh_precuneus, lh_rostralmiddlefrontal, lh_superiorfrontal, lh_superiorparietal, rh_inferiorparietal, rh_lateraloccipital, rh_precuneus, rh_superiorfrontal, rh_superiorparietal
+rh_superiorfrontal: lh_inferiorparietal, lh_lateraloccipital, lh_postcentral, lh_precentral, lh_precuneus, lh_superiorfrontal, lh_superiorparietal, lh_superiortemporal, lh_supramarginal, rh_inferiorparietal, rh_postcentral, rh_precentral, rh_precuneus, rh_rostralmiddlefrontal, rh_superiorparietal
+rh_superiorparietal: lh_inferiorparietal, lh_lateraloccipital, lh_postcentral, lh_precentral, lh_precuneus, lh_rostralmiddlefrontal, lh_superiorfrontal, lh_superiorparietal, lh_supramarginal, rh_inferiorparietal, rh_lateraloccipital, rh_postcentral, rh_precentral, rh_precuneus, rh_rostralmiddlefrontal, rh_superiorfrontal
+rh_superiortemporal: lh_postcentral, lh_precentral, lh_superiorfrontal, lh_superiortemporal, rh_postcentral, rh_precentral
+rh_supramarginal: lh_supramarginal
+rh_frontalpole: lh_frontalpole, lh_parsorbitalis, lh_rostralanteriorcingulate, rh_parsorbitalis, rh_posteriorcingulate, rh_rostralanteriorcingulate
+rh_temporalpole: lh_caudalanteriorcingulate, lh_entorhinal, lh_parsorbitalis, lh_posteriorcingulate, lh_rostralanteriorcingulate, lh_temporalpole, rh_caudalanteriorcingulate, rh_entorhinal, rh_parsorbitalis, rh_posteriorcingulate, rh_rostralanteriorcingulate
+rh_transversetemporal: no neighbor
